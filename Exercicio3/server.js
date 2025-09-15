@@ -6,21 +6,21 @@ app.use(express.json());
 
 app.post('/login', (req, res) => {
     try {
-        const { usuario, senha } = req.body.login; // pega usuario e senha do body
+        const { usuario, senha } = req.body.login; // pega usuario e senha do body de login
         console.log(usuario, senha);
-        if(!usuario || isNaN(senha)){
+        if(!usuario || isNaN(senha)){ //Filtro para verificar se a senha será somente números e usuario não ser nulo
             res.status(400).json({ 
-                error: `Verifique os dados digitados` 
+                error: `Verifique os dados digitados` //Caso seja, derá 400
             });
         }
 
-        if (usuario.toLowerCase() === "ana" && Number(senha) === 1234) {
+        if (usuario.toLowerCase() === "ana" && Number(senha) === 1234) { //Irá comparar usurio recebido com o Usuario Esperado
             res.status(200).json({ 
-                message: "Login concluído, usuário e senha corretos" 
+                message: "Login concluído, usuário e senha corretos" //Caso seja, dará 200
             });
         } else {
             res.status(401).json({ 
-                error: `Usuário ou senha incorretos` 
+                error: `Usuário ou senha incorretos` // Caso não seja, dará 401
             });
         }
 
